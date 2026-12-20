@@ -1,66 +1,74 @@
 ---
 layout: ../../layouts/BlogPost.astro
 title: "Wie man ein Power BI Dashboard aufbaut, das wirklich genutzt wird"
-excerpt: "Die meisten Dashboards werden nach wenigen Wochen nicht mehr angefasst. Wir zeigen, wie man Dashboards baut, die tatsächlich im Arbeitsalltag genutzt werden."
-date: 2026-09-11
+excerpt: "Ein Dashboard ist nur dann wertvoll, wenn es tatsächlich genutzt wird. Wir zeigen, worauf es bei der Gestaltung ankommt."
+date: 2026-12-20
 tag: Modelle & Reports
 readTime: 5
 ---
 
-## Das Problem mit ungenutzten Dashboards
+## Das Problem: Dashboards, die niemand nutzt
 
-Ein Dashboard, das niemand anschaut, ist teuer Spielerei. Wir sehen in vielen Unternehmen, dass aufwendig erstellte Power BI Dashboards nach drei bis sechs Monaten in der Schublade landen. Die Gründe sind selten technisch. Meistens stimmt die Grundausrichtung nicht: Das Dashboard antwortet nicht auf Fragen, die die Nutzer tatsächlich haben. Oder es ist zu überladen. Oder die Daten sind nicht aktuell genug. Oder die Person, die es nutzen soll, weiß gar nicht, dass es existiert.
+In vielen Unternehmen sieht es ähnlich aus: Ein Dashboard wird aufgebaut, kostet Zeit und Ressourcen, und dann wird es kaum oder gar nicht genutzt. Die Zahlen werden nicht geschaut, die Erkenntnisse fließen nicht in Entscheidungen ein, und nach wenigen Wochen verstaubt das Projekt digital in irgendeiner Ecke der BI-Plattform.
 
-Ein funktionierendes Dashboard ist deshalb nicht primär eine technische Aufgabe. Es ist eine Frage der richtigen Vorbereitung und des klaren Verständnisses dafür, was die Nutzer wirklich brauchen.
+Das liegt selten daran, dass die Technik nicht funktioniert. Es liegt daran, dass das Dashboard an den eigentlichen Bedürfnissen der Nutzer vorbei gebaut wurde. Ein häufiges Problem ist, dass Dashboards zu viele Informationen auf einmal darstellen, ohne dabei klar zu machen, welche Metrik wirklich wichtig ist. Oder es zeigt Daten in einer Form, die zwar technisch korrekt ist, aber für den täglichen Gebrauch unbrauchbar bleibt.
 
-## Schritt 1: Die richtige Frage stellen
+## Schritt 1: Verstehen, wer das Dashboard nutzen soll
 
-Bevor man eine einzige Visualisierung baut, muss klar sein: Welche Entscheidung oder welche Aktion soll dieses Dashboard unterstützen? Das klingt offensichtlich, wird aber oft übersprungen.
+Bevor die erste Visualisierung gebaut wird, muss eine klare Frage beantwortet sein: Wer nutzt dieses Dashboard? Ein Dashboard für die Geschäftsführung sieht völlig anders aus als eines für die Vertriebsteams oder die Produktion.
 
-Ein typisches Szenario: Der Vertriebsleiter sagt, er brauche ein Dashboard zu seinen Sales-Zahlen. Das ist noch nicht konkret genug. Die richtige Frage ist: Welche Informationen brauchst du jede Woche, um zu wissen, ob dein Team im Plan ist? Oder: Wo siehst du Risiken, die schnell eskalieren können? Oder: Wie erkennst du, welche Kundengruppen lukrativ sind und welche nicht?
+Wir empfehlen, sich hier Zeit zu nehmen und mit den späteren Nutzern zu sprechen. Was sind ihre konkreten Fragen? Welche Entscheidungen treffen sie regelmäßig? Ein Vertriebsleiter braucht vielleicht tägliche Zahlen zu Abschlüssen und Pipeline-Status, während der CFO eher monatliche Trends und Jahresvergleiche sehen möchte.
 
-Wir empfehlen, diese Fragen direkt mit den zukünftigen Nutzern zu klären, nicht mit der IT. Nutzer kennen ihre eigenen Probleme am besten. Ein 30-Minuten-Gespräch spart später Wochen an Überarbeitungen.
+Ein typisches Szenario ist der Verkaufsleiter, der morgens schnell überprüfen möchte, wie viele Deals gestern abgeschlossen wurden und wie wir im Vergleich zum Vorjahr stehen. Genau diese Frage sollte das Dashboard beantworten — und nicht noch 15 weitere Fragen, die keiner gestellt hat.
 
-## Schritt 2: Unwichtige Informationen weglassen
+## Schritt 2: Die richtige Komplexität wählen
 
-Das ist der wunde Punkt: Ein Dashboard soll nicht alles zeigen, was technisch möglich ist. Ein gutes Dashboard ist eine Reduktion. Es konzentriert sich auf die 5 bis 7 Metriken, die wirklich wichtig sind.
+Es gibt zwei häufige Extreme: Dashboards, die zu simpel sind, weil sie nur drei Kennzahlen zeigen und damit nicht wirklich brauchbar sind. Und Dashboards, die so vollgestopft mit Visualisierungen sind, dass niemand weiß, wo er anfangen soll.
 
-Ein häufiger Fehler ist, das Dashboard als Sammelstelle für alle denkbaren Kennzahlen zu nutzen. Das Ergebnis ist eine überladene Seite voller Diagramme, die niemand verstehen kann. Besser ist es, mehrere kleine, spezialisierte Dashboards zu haben als ein großes, das alles zeigt.
+In unserer Arbeit zeigt sich oft, dass ein gutes Dashboard etwa fünf bis acht zentrale Visualisierungen hat. Das ist genug, um die wichtigsten Fragen zu beantworten, aber nicht so viel, dass die Nutzer überfordert sind. Jede Visualisierung sollte eine klare Aussage haben und die Nutzer in die Lage versetzen, schnell eine Entscheidung zu treffen.
 
-Wenn beispielsweise ein Produktionsleiter folgende Informationen braucht — aktuelle Maschinenauslastung, Fehlerquote heute versus Durchschnitt, geplante Wartungstermine — dann gehören genau diese drei Informationen ins Dashboard. Nicht auch noch Lieferantenkennzahlen oder Lagerbestände. Das verwirrt nur.
+Die Gestaltung spielt dabei eine wichtige Rolle. Ein Dashboard mit viel Leerraum, klaren Abschnitten und einer logischen Reihenfolge wird deutlich häufiger genutzt als eines, in dem Diagramme wild durcheinander auf der Seite verteilt sind. Wenn oben links die Umsatzzahlen sind, daneben die Marge, und darunter die regionalen Vergleiche, dann versteht der Nutzer sofort die Struktur und kann sich orientieren.
 
-## Schritt 3: Die richtige Körnigkeit wählen
+## Schritt 3: Die richtigen Metriken auswählen
 
-Manche Nutzer wollen Echtzeitdaten, andere reichen täglich aktualisierte Zahlen. Das muss passen. Ein Dashboard, das nur monatlich aktualisiert wird, ist für operative Entscheidungen nutzlos. Ein Dashboard, das sekündlich aktualisiert wird, braucht niemand, der nur wöchentliche Berichte benötigt.
+Nicht alle Daten gehören auf ein Dashboard. Ein häufiger Fehler ist, alles abzubilden, was technisch möglich ist — weil die Daten ja vorhanden sind.
 
-Die Aktualisierungsfrequenz beeinflusst auch die technische Komplexität und damit die Kosten. Hier lohnt sich wieder eine klare Diskussion mit den Nutzern: Was ist die minimale Aktualität, die du brauchst, um gute Entscheidungen zu treffen?
+Stattdessen sollte man sich auf Metriken konzentrieren, die tatsächlich actionbar sind. Das bedeutet: Zahlen, bei denen der Nutzer etwas tun kann. Der Umsatz von gestern ist actionbar — wir können heute Maßnahmen ergreifen, um den Umsatz von heute zu verbessern. Eine völlig abstrakte Metriken wie ein "durchschnittlicher Komplexitätsindex" hingegen führt zu keiner echten Handlung.
 
-## Schritt 4: Kontext und Vergleiche einbauen
+Zusätzlich sollte jede Metrik in einen Kontext eingeordnet sein. Die heutige Umsatzzahl ist völlig bedeutungslos ohne den Vergleich. Besser ist es, zu zeigen: Umsatz heute 15.000 Euro, das sind 12 Prozent mehr als am gleichen Tag der Vorwoche, und wir liegen 8 Prozent über unserem monatlichen Ziel. Plötzlich ergibt die Zahl Sinn.
 
-Eine nackte Zahl ist nutzlos. Ein Umsatz von 250.000 Euro sagt nichts, wenn man nicht weiß: Ist das gut oder schlecht? Im Vergleich zum letzten Monat? Im Vergleich zum Plan? Im Vergleich zum gleichen Monat im Vorjahr?
+## Schritt 4: Interaktivität mit Bedacht einsetzen
 
-Wir empfehlen, diese Vergleiche direkt ins Dashboard zu bauen. Das kann ein einfacher farblicher Indikator sein (grün für "im Plan", gelb für "leicht unter Plan", rot für "deutlich unter Plan"). Oder ein Balkenchart, das aktuelle Zahlen gegen den Plan stellt. Der Nutzer soll auf einen Blick verstehen, ob Handlung erforderlich ist oder nicht.
+Power BI bietet viele Möglichkeiten, Dashboards interaktiv zu gestalten. Filter, Drill-downs, verknüpfte Visualisierungen — das alles kann sehr nützlich sein, wenn es richtig gemacht wird.
 
-## Schritt 5: Mit einem Piloten starten
+Der Trick ist, die Interaktivität so zu gestalten, dass sie hilft, nicht verwirrt. Ein einfacher Filter für das Datum oder die Region ist sinnvoll — damit kann der Nutzer schnell zwischen unterschiedlichen Perspektiven wechseln. Aber ein Dashboard mit zehn verschiedenen Filtern und komplexen Abhängigkeiten wird selten tatsächlich verwendet.
 
-Nach dem ersten Aufbau sollte das Dashboard nicht direkt für alle freigegeben werden. Besser ist es, mit einem kleinen Kreis zu beginnen: Der Produktionsleiter nutzt das neue Dashboard für zwei Wochen im echten Arbeitsalltag. Was funktioniert? Was ist verwirrend? Was wird gar nicht benutzt?
+Ein bewährtes Muster ist, das Dashboard mit sinnvollen Defaults zu laden. Der Nutzer sieht also beim Öffnen sofort aktuelle Daten — ohne dass er selbst Dutzende Filter setzen muss. Dann kann er bei Bedarf immer noch filtern, wenn er tiefer einsteigen möchte.
 
-Dieses Feedback ist wertvoll. Oft zeigt sich erst in der praktischen Nutzung, wo die Probleme liegen. Vielleicht ist eine bestimmte Metrik irrelevant. Vielleicht fehlt eine wichtige Information. Vielleicht sind die Ladezeiten zu lang.
+## Schritt 5: Klare Fokussierung auf die Geschichte
 
-Nach dieser Pilotphase kann man dann überarbeiten und dann breit ausrollen.
+Jedes Dashboard sollte eine Geschichte erzählen. Es sollte klar sein, was gut läuft, wo es Probleme gibt, und worauf die Aufmerksamkeit gerichtet sein sollte.
 
-## Schritt 6: Die Nachbetreuung nicht vergessen
+Das lässt sich durch geschickte visuelle Gestaltung erreichen. Farben können helfen — Grün für Ziele erreicht, Rot für Abweichungen. Oder durch die Anordnung: Das wichtigste Diagramm oben links, wo der Blick zuerst hingeht. Oder durch Schwellwerte und Warnsignale, die automatisch hervorheben, wenn etwas Aufmerksamkeit braucht.
 
-Ein Dashboard ist kein einmaliger Projektabschluss. Daten ändern sich, Geschäftsanforderungen ändern sich. Das Dashboard muss regelmäßig überprüft werden: Wird es noch genutzt? Stimmen die Zahlen noch? Haben sich die Anforderungen verändert?
+Ein praktisches Beispiel: Ein Produktionsdashboard könnte oben prominent die aktuelle Auslastung der wichtigsten Maschinen zeigen, daneben die Fehlerquote, und darunter einen Trend der letzten zwei Wochen. Ein Leiter kann dieses Dashboard öffnen, sieht sofort, ob gerade alles läuft oder ob es Probleme gibt, und kann dann entsprechend handeln.
 
-Ein halbjährliches Feedback-Gespräch mit den Nutzern ist sinnvoll. Oft zeigt sich dabei, dass drei von sieben Visualisierungen nie angefasst werden, eine neue Metrik aber sehr dringend wäre.
+## Schritt 6: Performance und Ladezeit beachten
 
-## Fazit: Nutzer vor Technik
+Ein großes Problem, das oft übersehen wird: Ein Dashboard, das länger als zwei bis drei Sekunden zum Laden braucht, wird nicht regelmäßig genutzt. Es ist frustrierend, und die Nutzer weichen auf schnellere Lösungen aus — oft sogar zurück zu Excel.
 
-Das beste Dashboard ist wertlos, wenn es nicht genutzt wird. Die Chance, dass ein Dashboard tatsächlich im Alltag angewendet wird, hängt viel mehr davon ab, dass die richtigen Fragen gestellt wurden und dass es schlank und verständlich gebaut ist, als davon, welche technischen Features genutzt werden.
+Daher sollte schon bei der Planung auf Performance geachtet werden. Das bedeutet, die Datenmengen in den Visualisierungen zu reduzieren (vielleicht nur die letzten 90 Tage anzeigen statt jahrelanger Historie), die Anzahl der Datenquellen zu minimieren, und zu überprüfen, dass die dahinter liegende Datenbank effizient arbeitet.
 
-Wir empfehlen, hier Zeit in die Vorbereitung zu investieren. Ein Gespräch mit dem zukünftigen Nutzer, eine klare Prioritätensetzung, eine Fokussierung auf das Wesentliche — das sind die Dinge, die darüber entscheiden, ob das Dashboard später wirklich genutzt wird.
+## Schritt 7: Regelmäßiges Feedback und Anpassung
 
-Wenn Sie ein Dashboard aufbauen wollen, das tatsächlich in den Arbeitsalltag passt, sprechen Sie mit uns. Wir helfen dabei, die richtigen Fragen zu stellen und eine klare Strategie zu entwickeln — bevor die erste Zeile Code geschrieben wird.
+Ein Dashboard ist nie wirklich fertig. In den ersten Wochen nach dem Launch sollte man aktiv mit den Nutzern sprechen und fragen, ob es ihnen hilft, ihre Arbeit zu machen. Oft zeigen sich da Dinge, die beim initialen Briefing übersehen wurden.
 
-[Kontakt aufnehmen](/kontakt)
+Vielleicht braucht es noch eine zusätzliche Metrik. Oder eine Visualisierung ist verwirrend und sollte anders gestaltet werden. Diese Anpassungen sind völlig normal und wichtig — sie sind der Unterschied zwischen einem Dashboard, das nach zwei Monaten vergessen ist, und einem, das tatsächlich regelmäßig genutzt wird.
+
+## Fazit: Der Schlüssel ist die Nutzerperspektive
+
+Ein Dashboard, das wirklich genutzt wird, entsteht nicht durch die beste Technik oder die spektakulärsten Visualisierungen. Es entsteht dadurch, dass man sich Zeit nimmt zu verstehen, was die Nutzer wirklich brauchen, und dann eine fokussierte, klare Lösung baut, die ihnen hilft, ihre Arbeit besser zu machen.
+
+Es geht um Klarheit statt Komplexität, um Kontext statt Zahlensorgie, und um die Perspektive des Nutzers statt um technische Spielereien.
+
+Wenn Sie unsicher sind, wie ein solches Dashboard bei Ihnen im Unternehmen aussehen könnte, oder wenn Sie ein bestehendes Dashboard haben, das nicht wirklich genutzt wird — wir helfen Ihnen gerne weiter. Schreiben Sie uns über [/kontakt](/kontakt), und wir schauen uns gemeinsam an, wie wir es besser machen können.
