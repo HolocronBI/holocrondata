@@ -1,94 +1,68 @@
 ---
 layout: ../../layouts/BlogPost.astro
 title: "Power Query vs. DAX: Was wohin gehört"
-excerpt: "Power Query und DAX sind beide mächtig – aber sie lösen unterschiedliche Probleme. Wir zeigen, wann welche Technologie zum Einsatz kommt und wie Sie richtig entscheiden."
-date: 2026-09-19
+excerpt: "Power Query und DAX sind beide mächtige Werkzeuge in Power BI – aber sie lösen unterschiedliche Probleme. Wir zeigen, wo jedes Tool seinen Platz hat."
+date: 2026-12-28
 tag: Modelle & Reports
 readTime: 5
 ---
 
 # Power Query vs. DAX: Was wohin gehört
 
-Wer mit Power BI oder Excel arbeitet, stößt schnell auf die gleiche Frage: Soll ich das Problem mit Power Query oder mit DAX lösen? Beide Technologien sind mächtig, aber sie verfolgen völlig unterschiedliche Ziele. Die richtige Wahl zu treffen, ist essentiell – nicht nur für die Wartbarkeit, sondern auch für die Performance und die Stabilität des gesamten Systems.
+In der täglichen Arbeit mit Power BI stoßen Unternehmen regelmäßig auf die gleiche Frage: Soll ich das in Power Query oder in DAX lösen? Die Antwort fällt vielen schwer, weil beide Technologien auf den ersten Blick ähnlich wirken – beide können Daten transformieren, beide können berechnen. Doch sie verfolgen fundamentale unterschiedliche Zwecke.
 
-Wir zeigen hier, wie man diese Entscheidung trifft, ohne in die häufigen Anfängerfallen zu tapsen.
+Wir erleben in Gesprächen mit Entscheidungsträger:innen häufig, dass diese Unterscheidung verschwimmt. Das führt zu ineffizienten Modellen, zu Performance-Problemen und zu Lösungen, die schwer zu warten sind. Deshalb lohnt sich eine klare Abgrenzung.
 
-## Die grundsätzliche Aufgabenteilung
+## Die grundlegende Unterscheidung
 
-Wir können es so zusammenfassen: Power Query bereitet Daten auf, DAX stellt Fragen an sie. Power Query arbeitet mit Tabellen und Zeilen, DAX mit Beziehungen und Kontext. Das klingt abstrakt – aber die praktischen Konsequenzen sind konkret.
+Die einfachste Faustregel lautet: Power Query formt die Daten, DAX arbeitet mit ihnen. Power Query ist das Werkzeug der Datenvorbereitung – es bereinigt, transformiert und strukturiert Rohdaten, bevor sie ins Datenmodell fließen. DAX hingegen ist die Sprache für Berechnungen und Analysen auf Basis eines bereits strukturierten Modells.
 
-Power Query ist das Werkzeug, um Rohdaten in eine Form zu bringen, die man überhaupt erst analysieren kann. Es verbindet verschiedene Datenquellen, entfernt fehlerhafte oder doppelte Einträge, strukturiert ungeordnete Spalten und erstellt Nachschlagetabellen. Power Query arbeitet *einmalig* oder *regelmäßig* im Hintergrund – es ist ein Transformationsprozess.
+Das klingt abstrakt, wird aber schnell konkret: Wenn Daten aus verschiedenen Quellen kommen und unterschiedliche Formate haben, wenn Spalten umbenannt oder Zeilen gefiltert werden müssen, wenn Daten zusammengefasst oder aufgeteilt werden sollen – das ist die Welt von Power Query. Hier passiert die handwerkliche Arbeit der Datenbereinigung.
 
-DAX ist das Werkzeug, um *aus den sauberen Daten* neue Erkenntnisse zu gewinnen. DAX erstellt Kennzahlen, vergleicht Zahlen über zeitliche Perioden hinweg, berechnet Prozentsätze von Gesamtmengen oder kombiniert Daten aus verschiedenen Tabellen zu neuen Perspektiven. DAX arbeitet *bei jeder Interaktion* mit dem Report – es antwortet auf Fragen, die der Nutzer durch Filterung und Drill-Down stellt.
+DAX kommt ins Spiel, wenn die Daten bereits sauber sind und es um Auswertungen geht. Hier werden Summen gebildet, prozentuale Anteile berechnet, Vergleiche angestellt oder Trends analysiert. DAX arbeitet auf dem bereinigten, strukturierten Modell und erzeugt die Kennzahlen, die Geschäftsführer:innen sehen wollen.
 
-## Typische Power-Query-Aufgaben
+## Ein praktisches Szenario
 
-Es gibt Aufgaben, die gehören definitiv in Power Query:
+Stellen wir uns ein Unternehmen vor, das Verkaufsdaten aus zwei Systemen bezieht: Einem alten System aus dem Lager und einem neuen ERP-System im Vertrieb. Die Daten unterscheiden sich in Spaltenbezeichnungen, Datumsformaten und Sortierung. Zudem gibt es Duplikate, und einige Datensätze haben unvollständige Informationen.
 
-**Datenquellen verbinden und kombinieren.** Ein Unternehmen hat Kundendetails in einer Datenbank, Verkäufe in einer anderen und Zusatzinformationen in einer Excel-Datei. Power Query bringt diese zusammen. Das geschieht einmal beim Laden – nicht bei jeder Abfrage neu.
+Hier beginnt die Arbeit in Power Query. Die unterschiedlichen Quellen werden geladen, ihre Strukturen angeglichen, die Duplikate entfernt, Lücken gefüllt. Das Datumsformat wird vereinheitlicht, Spalten werden umbenannt nach einem einheitlichen Schema. Am Ende dieses Prozesses liegt ein sauberer, konsistenter Datensatz vor – bereit für die Analyse.
 
-**Strukturelle Probleme beheben.** Eine Tabelle hat Duplikate, eine andere hat leere Zeilen in der Mitte, eine dritte hat Spalten, die hintereinander statt übereinander angeordnet sind. Power Query macht daraus eine saubere Tabelle mit einheitlicher Struktur.
+Nun sollen aus diesen Daten Erkenntnisse entstehen: Welche Produkte haben im letzten Quartal den höchsten Umsatz? Wie hat sich der Trend vom Vorjahr entwickelt? Welcher Mitarbeiter hat die beste Quote? Diese Fragen beantwortet DAX. Hier werden Summen gebildet, bedingte Logiken angewendet, Zeitvergleiche hergestellt.
 
-**Spalten aufteilen oder kombinieren.** Eine Spalte enthält "Vorname Nachname" in einer Zelle – Power Query teilt das in zwei Spalten auf. Oder eine Datumsangabe ist teilweise als Text, teilweise als Zahl – Power Query konvertiert alles in ein einheitliches Format.
+## Warum die Grenze wichtig ist
 
-**Ungültige oder fehlende Werte handhaben.** Ein Kundenname ist "NULL", eine Bestellung hat kein Datum, eine Preisangabe ist negativ. Power Query kann diese Zeilen filtern, ersetzen oder markieren, je nachdem, was sinnvoll ist.
+Die klare Trennung zwischen Power Query und DAX schafft Ordnung auf mehreren Ebenen.
 
-**Nachschlagetabellen erstellen.** Aus einer langen Kundenliste wird eine Tabelle mit nur den eindeutigen Kundennummern und Namen. Das ist effizient und spart Speicherplatz.
+Zum einen verbessert sich die Performance. Power Query lädt Daten einmal – beim Refresh des Modells. DAX hingegen wird bei jeder Interaktion mit dem Report ausgeführt. Wenn Transformationen, die in Power Query hätten stattfinden sollen, stattdessen in DAX gelöst werden, muss DAX diese Transformationen bei jeder Benutzerinteraktion neu durchführen. Das macht Reports langsam.
 
-Das Gemeinsame: Alle diese Aufgaben ändern die *Struktur* oder *Vollständigkeit* der Daten. Sie sind notwendig, um überhaupt erst einen verlässlichen Datenbestand zu haben.
+Zum anderen wird der Code wartbar. Ein sauberes Datenmodell, das von Power Query hergestellt wird, ist der Grundstein. DAX-Berechnungen können sich auf dieses Fundament verlassen und bleiben dadurch überschaubar. Wenn Datenvorbereitung und Berechnung vermischt werden, wird es schnell chaotisch – neue Entwickler:innen verstehen den Code nicht mehr, Fehler entstehen leicht, Anpassungen werden zum Risiko.
 
-## Typische DAX-Aufgaben
+Zum dritten bleibt die Lösung flexibel. Wenn sich an den Anforderungen etwas ändert – etwa weil eine neue Datenquelle hinzukommt oder ein Filter anders gesetzt werden muss – lässt sich das in Power Query anpassen, ohne dass die DAX-Logik angefasst werden muss. Die Rollen bleiben sauber getrennt.
 
-Andere Aufgaben gehören in DAX:
+## Typische Aufgaben für Power Query
 
-**Kennzahlen berechnen.** Der Gesamtumsatz eines Jahres, der Durchschnittswert eines Verkaufs, die Anzahl neuer Kunden – das sind klassische DAX-Berechnungen. Sie basieren auf gefilterten Datenmengen und liefern Ergebnisse, die sich ändern, wenn der Nutzer im Report etwas auswählt.
+In Power Query gehören Datenbereinigung, Konsolidierung verschiedener Quellen, Datentyp-Umwandlungen, das Entfernen von Duplikaten, das Füllen von Lücken, das Trennen oder Kombinieren von Spalten und die Filterung von Rohdaten. Auch das Umbenennen von Spalten, das Neuordnen von Zeilen und das Hinzufügen berechneter Spalten für rein technische Transformationen (nicht für Geschäftslogik) gehört hierher.
 
-**Zeitbasierte Analysen.** Ein häufiges Szenario: Wie war der Umsatz letztes Monat, und wie viel Prozent davon kam aus Region A? DAX kann solche Fragen mit Zeitintelligenzfunktionen beantworten – ohne dass die Daten selbst verändert werden müssen.
+Eine Faustregel: Wenn die Transformation die Form oder Struktur der Daten verändert, gehört sie in Power Query.
 
-**Vergleiche und Varianzanalysen.** Was ist der Unterschied zwischen Budget und Ist? Wie viel Prozent besser oder schlechter sind die aktuellen Zahlen gegenüber dem gleichen Zeitraum im Vorjahr? Das sind analytische Fragen, die DAX mit Kontext beantwortet.
+## Typische Aufgaben für DAX
 
-**Hierarchische Strukturen navigieren.** Ein Produkt gehört zu einer Kategorie, die gehört zu einer Abteilung – DAX kann diese Beziehungen verstehen und Berechnungen auf der richtigen Ebene durchführen.
+DAX ist für Aggregationen zuständig – Summen, Durchschnitte, Zählungen. DAX berechnet Vergleiche zwischen Perioden, Prozentanteile, Rang-Platzierungen. DAX implementiert Geschäftslogik: Wie wird Umsatz tatsächlich definiert? Welche Rechnungsarten sind im Standard-KPI enthalten? DAX schafft Hierarchien, berechnet Prognosen und stellt Daten in verschiedenen Perspektiven bereit – jeweils für unterschiedliche Nutzende und unterschiedliche Fragen.
 
-**Dynamische Formate und Bedingungen.** Eine Farbe soll sich ändern, je nachdem, ob eine Kennzahl über oder unter dem Ziel liegt. Eine Spalte soll nur angezeigt werden, wenn ein bestimmter Filter aktiv ist. Das regelt DAX.
+Eine Faustregel: Wenn die Transformation eine geschäftliche Frage beantwortet, gehört sie in DAX.
 
-Das Gemeinsame: Alle diese Aufgaben *beantworten Fragen*. Sie verändern nicht die Rohdaten, sondern interpretieren sie aus unterschiedlichen Winkeln.
+## Die häufigsten Fehler
 
-## Die häufigsten Verwechslungen
+In der Praxis sehen wir immer wieder, dass Unternehmen zu viel in DAX zu lösen versuchen. Besonders beliebt ist die Versuchung, in DAX zu filtern oder zu transformieren, weil es schneller aussieht als der Umweg über Power Query. Das führt zu schlecht performanten Reports und schwer zu wartenden Lösungen.
 
-Wir sehen immer wieder folgende Fehler:
+Der andere Fehler ist seltener, aber nicht minder problematisch: Zu viel handwerkliche Arbeit in Power Query, wenn sie eigentlich in DAX gehörte. Das führt zu aufgeblähten Datenmodellen, in denen Informationen redundant vorliegen.
 
-**Zu viel Logik in Power Query.** Manche Entwickler erstellen in Power Query bereits komplexe berechnete Spalten mit verschachtelten Bedingungen. Das ist verlockend, weil es sich mächtig anfühlt – führt aber zu schwer wartbarem und instabilem Code. Wenn die Logik sich später ändern soll, muss der gesamte Refresh neu durchlaufen. Besser: die rohen Daten sauber machen, dann DAX für die Intelligenz nutzen.
+## Die Balance finden
 
-**Zu viel Transformation in DAX.** Das andere Extrem: Nutzer versuchen, in DAX zu säubern und zu kombinieren, was Power Query hätte tun sollen. Das führt zu langsamen Reports, weil DAX bei jeder Filterung diese Transformationen neu durchführen muss. Ein Report mit 100.000 Zeilen Kundendaten wird unerträglich langsam, wenn DAX erst noch Duplikate löschen oder Spalten aufteilen soll.
+Wir empfehlen, bei jedem Problem zunächst zu fragen: Ist dies eine Datenvorbereitung (Power Query) oder eine Auswertung (DAX)? Die Antwort fällt dann meist klar aus. Power Query sollte das Modell klein und schlank halten. DAX sollte die volle Rechenpower des Modells nutzen, um komplexe Fragen zu beantworten.
 
-**Die Grauzone: Berechnete Spalten.** Eine berechnete Spalte in Power BI ist materialisiert – sie wird berechnet und gespeichert. Das ist näher an Power Query als an DAX. Berechnete Spalten sollten daher nur für Klassifizierungen oder einfache Lookups verwendet werden (z.B. "Kundentyp basierend auf Umsatzklasse"). Kennzahlen gehören in Measures – echte DAX-Formeln, die bei jeder Filterung neu berechnet werden.
+Ein gutstrurkturiertes Datenmodell spart Zeit bei der Wartung, verbessert die Performance und macht die Lösung nachvollziehbar – für das aktuelle Team und für künftige Entwickler:innen.
 
-## Praktische Entscheidungshilfe
+Falls Sie unsicher sind, ob Ihre aktuelle Lösung die richtige Balance gefunden hat, werfen Sie einen Blick auf Ihre Power Query-Schritte und Ihre DAX-Formeln. Wo verschwimmt die Grenze? Wo könnte eine klare Aufteilung das System vereinfachen? Wir helfen Ihnen gerne, diese Fragen zu klären.
 
-Hier ist eine konkrete Frage, die hilft:
-
-**Muss die Logik vor oder nach der Filterung durch den Nutzer ausgeführt werden?** Wenn ein Geschäftsführer einen Report öffnet und "Nur Berlin" auswählt – soll die Logik dann noch gelten oder nicht?
-
-Wenn ja, gehört es in Power Query. Ein Beispiel: Duplikate entfernen. Wenn der Chef Berlin filtert, sollte es dort auch keine Duplikate mehr geben.
-
-Wenn nein, gehört es in DAX. Ein Beispiel: Umsatzbenchmark. Wenn der Chef "Nur Berlin" auswählt, soll der Umsatz von Berlin angezeigt werden – nicht der gesamte Umsatz aus der Originalberechnung.
-
-## Eine kluge Architektur
-
-Wir empfehlen einen bewährten Aufbau:
-
-1. Power Query laden die Daten, erstellen eine saubere Datenbank-ähnliche Struktur mit Stammdaten und Transaktionsdaten, und bauen einfache Nachschlagetabellen.
-
-2. Das Datenmodell in Power BI definiert Beziehungen zwischen diesen Tabellen.
-
-3. DAX schafft dann die Intelligenz – alle Kennzahlen, alle analytischen Fragen, alle Vergleiche.
-
-Dieser Aufbau ist wartbar, performant und skalierbar. Wenn Anforderungen sich ändern, kann man DAX-Formeln anpassen, ohne den gesamten Datenfluss zu reißen.
-
-## Fazit
-
-Power Query und DAX sind nicht konkurrierend – sie sind komplementär. Die richtige Grenzziehung ist kein technisches Detail, sondern bestimmt, ob ein Projekt wartbar und zuverlässig wird.
-
-Wir empfehlen: Machen Sie Power Query zu dem Ort, wo Daten zuverlässig sind. Machen Sie DAX zu dem Ort, wo Daten verständlich werden.
-
-Wenn Sie unsicher sind, ob Ihr Projekt diese Balance hat – oder wenn Sie ein bestehendes Modell entwirren möchten – lohnt sich ein ehrlicher Blick von außen. [Kontaktieren Sie uns](/kontakt), um zu besprechen, wie Ihre Datenarchitektur aussehen könnte.
+[Kontaktieren Sie uns](/kontakt) – wir schauen uns Ihre Modelle gerne gemeinsam an.
